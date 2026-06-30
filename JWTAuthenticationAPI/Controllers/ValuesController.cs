@@ -17,7 +17,7 @@ namespace JWTAuthenticationAPI {
         public async Task<ActionResult<User>> Register(UserDto request) {
             User user = await service.Register(request);
             if(user is null) {
-                return BadRequest("User name is already exists");
+                return BadRequest("User name is already exists!");
             }
             return Ok(user);
         }
@@ -29,7 +29,7 @@ namespace JWTAuthenticationAPI {
             var result = await service.Login(request);
 
             if (result is null) {
-                return BadRequest("Invalid username or password");
+                return BadRequest("Invalid username or password!");
             }
 
                 return Ok(result);
@@ -39,7 +39,7 @@ namespace JWTAuthenticationAPI {
         public async Task<ActionResult<TokenResponceDto>> RefreshToken(RefreshTokenRequestDto request) {
             var result = await service.RefreshTokensAsync(request);
             if (result is null || result.AccesToken is null || result.RefreshToken is null)
-                return Unauthorized("Invalid Refresh Token.");
+                return Unauthorized("Invalid Refresh Token!");
 
             return Ok(result);
         }
