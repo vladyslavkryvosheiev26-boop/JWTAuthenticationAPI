@@ -55,7 +55,7 @@ namespace JWTAuthenticationAPI {
         [HttpGet("admin-only")]
 
         public IActionResult AdminOnlyEndpoint() {
-            return Ok("You are admin!");
+            return Ok("You are moderator!");
         }
 
 
